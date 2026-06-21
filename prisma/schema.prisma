@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(uuid())
+  name           String
+  email          String   @unique
+  password       String   @default("") // Adding password for auth
+  tier           String   @default("free")
+  credits        Int      @default(3)
+  uploadsCount   Int      @default(0)
+  downloadsCount Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  tracks         Track[]
+}
+
+model Track {
+  id           String   @id @default(uuid())
+  name         String
+  artist       String?
+  duration     String?
+  fileSize     String?
+  bpm          Int?
+  key          String?
+  originalUrl  String
+  audioData    String?  // Keep temporarily just in case, but we won't use it for new uploads
+  filePath     String?  // The path in the local file system (multer)
+  coverUrl     String?
+  lyrics       String?
+  processedUrl String?
+  uploadedAt   DateTime @default(now())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  jobs         HistoryJob[]
+}
+
+model HistoryJob {
+  id         String   @id @default(uuid())
+  trackId    String
+  track      Track    @relation(fields: [trackId], references: [id])
+  trackName  String
+  type       String
+  status     String   @default("pending") // 'pending' | 'processing' | 'completed' | 'failed'
+  progress   Int      @default(0)
+  timestamp  DateTime @default(now())
+  settings   String?
+}
+
+model SystemMetric {
+  id                     Int    @id @default(1)
+  activeUsers            Int    @default(84)
+  totalUploads           Int    @default(1420)
+  totalRemasters         Int    @default(3950)
+  processingServerStatus String @default("online")
+  pendingJobsCount       Int    @default(0)
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Music Rebirth AI",
+  "description": "An advanced full-stack AI audio remastering and genre transformation suite. Restore vintage recordings, isolate stems, and remix tracks into rock, hip hop, EDM, and lo-fi styles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
